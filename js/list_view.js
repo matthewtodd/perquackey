@@ -17,7 +17,7 @@ export default class ListView {
         this.#headers.appendChild(this.#document.createElement("th"));
       }
       // Update
-      for (var i = 0; i < list.headers.length; i++) {
+      for (let i = 0; i < list.headers.length; i++) {
         this.#headers.children[i].textContent = list.headers[i];
       }
       // Delete
@@ -33,7 +33,7 @@ export default class ListView {
         this.#columns.appendChild(this.#document.createElement("td"));
       }
       // Update
-      for (var i = 0; i < list.columns.length; i++) {
+      for (let i = 0; i < list.columns.length; i++) {
         this.#columns.children[i].innerHTML = list.columns[i].join("<br>");
       }
       // Delete

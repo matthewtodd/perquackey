@@ -8,7 +8,7 @@ export default class Fingerprint {
     const bits = Array.from(string.toLowerCase(), char => char.charCodeAt(0))
       .map(charCode => 2 ** (charCode - base));
 
-    bits.forEach(bit => {
+    for (const bit of bits) {
       var level = 0;
       while (true) {
         if (this.mask.length == level) {
@@ -22,7 +22,7 @@ export default class Fingerprint {
 
         level++;
       }
-    });
+    }
   }
 
   includes(other) {

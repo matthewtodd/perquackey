@@ -1,7 +1,7 @@
 import Fingerprint from './fingerprint.js'
 
 export default class Dictionary {
-  static build(words) {
+  constructor(words) {
     // Indexing by fingerprint doesn't help much: in our word list, there are
     // 135,042 distinct words with 117,881 distinct fingerprints.
     const fingerprints = {};
@@ -10,10 +10,6 @@ export default class Dictionary {
       fingerprints[word] = Fingerprint.build(word);
     });
 
-    return new Dictionary(fingerprints);
-  }
-
-  constructor(fingerprints) {
     this.fingerprints = fingerprints;
   }
 

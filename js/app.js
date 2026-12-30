@@ -3,7 +3,7 @@ import twl06 from "./twl06.js";
 import List from "./list.js";
 import ListView from "./list_view.js";
 
-const dictionary = Dictionary.build(twl06);
+const dictionary = new Dictionary(twl06);
 const $input = document.querySelector("input[name=q]");
 const listView = new ListView(document.querySelector("#words table"));
 

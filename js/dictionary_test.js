@@ -4,7 +4,7 @@ import Dictionary from './dictionary.js'
 
 describe('Dictionary', () => {
   describe('lookup', () => {
-    const dictionary = Dictionary.build([
+    const dictionary = new Dictionary([
       'act',
       'bat',
       'cab',

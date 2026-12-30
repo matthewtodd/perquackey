@@ -3,6 +3,6 @@
   "type": "module",
   "version": "0.0.1",
   "devDependencies": {
-    "eslint": "^8.56.0"
+    "eslint": "*"
   }
 }

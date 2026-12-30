@@ -7,8 +7,8 @@ export default class List {
       this.#columns[word.length].push(word);
     }
 
-    const min = Math.min.apply(null, Object.keys(this.#columns));
-    const max = Math.max.apply(null, Object.keys(this.#columns));
+    const min = Math.min(...Object.keys(this.#columns));
+    const max = Math.max(...Object.keys(this.#columns));
 
     for (var i = min; i <= max; i++) {
       if (!Object.hasOwn(this.#columns, i)) {

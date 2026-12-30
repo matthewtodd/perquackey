@@ -1,8 +1,8 @@
 const base = 'a'.charCodeAt(0);
 
 export default class Fingerprint {
-  static build(string) {
-    const values = [];
+  constructor(string) {
+    this.values = [];
 
     var string = string.toLowerCase();
 
@@ -11,29 +11,27 @@ export default class Fingerprint {
 
       var level = 0;
       while (true) {
-        if (values.length == level) {
-          values[level] = 0;
+        if (this.values.length == level) {
+          this.values[level] = 0;
         }
 
-        if ((values[level] & bit) == 0) {
-          values[level] |= bit;
+        if ((this.values[level] & bit) == 0) {
+          this.values[level] |= bit;
           break;
         }
 
         level++;
       }
     }
-
-    return values;
   }
 
-  static includes(mask, other) {
-    for (var i = 0; i < other.length; i++) {
-      if (mask.length == i) {
+  includes(other) {
+    for (var i = 0; i < other.values.length; i++) {
+      if (this.values.length == i) {
         return false;
       }
 
-      if ((mask[i] | other[i]) != mask[i]) {
+      if ((this.values[i] | other.values[i]) != this.values[i]) {
         return false
       }
     }

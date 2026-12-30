@@ -7,18 +7,18 @@ export default class Dictionary {
     const fingerprints = {};
 
     words.forEach((word) => {
-      fingerprints[word] = Fingerprint.build(word);
+      fingerprints[word] = new Fingerprint(word);
     });
 
     this.fingerprints = fingerprints;
   }
 
   lookup(letters) {
-    const mask = Fingerprint.build(letters);
+    const mask = new Fingerprint(letters);
 
     // TODO explore generator functions?
     return Object.entries(this.fingerprints)
-      .filter(([_, fingerprint]) => Fingerprint.includes(mask, fingerprint))
+      .filter(([_, fingerprint]) => mask.includes(fingerprint))
       .map(([word, _]) => word);
   }
 }

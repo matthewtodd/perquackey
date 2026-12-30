@@ -12,7 +12,9 @@ describe('Fingerprint', () => {
 
   for (const example of positiveExamples) {
     it(`${example[0]} includes ${example[1]}`, () => {
-      assert(Fingerprint.includes(Fingerprint.build(example[0]), Fingerprint.build(example[1])));
+      const one = new Fingerprint(example[0]);
+      const two = new Fingerprint(example[1]);
+      assert(one.includes(two));
     });
   }
 
@@ -24,7 +26,9 @@ describe('Fingerprint', () => {
 
   for (const example of negativeExamples) {
     it(`${example[0]} does not include ${example[1]}`, () => {
-      assert(!Fingerprint.includes(Fingerprint.build(example[0]), Fingerprint.build(example[1])));
+      const one = new Fingerprint(example[0]);
+      const two = new Fingerprint(example[1]);
+      assert(!one.includes(two));
     });
   }
 });

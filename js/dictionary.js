@@ -25,8 +25,4 @@ export default class Dictionary {
       .filter(([_, fingerprint]) => Fingerprint.includes(mask, fingerprint))
       .map(([word, _]) => word);
   }
-
-  toJSON() {
-    return this.fingerprints;
-  }
 }

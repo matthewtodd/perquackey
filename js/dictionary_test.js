@@ -20,15 +20,4 @@ describe('Dictionary', () => {
       assert.deepEqual(dictionary.lookup('act'), ['act', 'cat'])
     })
   });
-
-  describe('roundtrip', () => {
-    it('foo', () => {
-      const d = Dictionary.build(['act']);
-
-      const s = JSON.stringify(d);
-      const r = new Dictionary(JSON.parse(s));
-
-      assert.deepEqual(r, d);
-    });
-  });
 });

@@ -6,7 +6,7 @@ export default class Dictionary {
   constructor(words) {
     // Indexing by fingerprint doesn't help much: in our word list, there are
     // 135,042 distinct words with 117,881 distinct fingerprints.
-    this.#fingerprints = words.map((word) => new Fingerprint(word));
+    this.#fingerprints = words.map(word => new Fingerprint(word));
   }
 
   lookup(letters) {

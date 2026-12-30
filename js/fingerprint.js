@@ -31,24 +31,22 @@ export default class Fingerprint {
     }
   }
 
-  get masks() {
-    return this.#masks;
-  }
-
   get string() {
     return this.#string;
   }
 
   includes(other) {
-    const otherMasks = other.masks;
+    return other.includedIn(this.#masks);
+  }
 
+  includedIn(masks) {
     // TODO switch to Iterator.zip once Node 27 is released.
-    for (var i = 0; i < otherMasks.length; i++) {
-      if (this.#masks.length == i) {
+    for (var i = 0; i < this.#masks.length; i++) {
+      if (masks.length == i) {
         return false;
       }
 
-      if ((this.#masks[i] | otherMasks[i]) != this.#masks[i]) {
+      if ((masks[i] | this.#masks[i]) != masks[i]) {
         return false
       }
     }

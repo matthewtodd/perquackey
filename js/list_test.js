@@ -14,12 +14,12 @@ describe('List', () => {
   })
 
   it('has headers from shortest to longest word length', () => {
-    const list = new List(['cat', 'jaguar']);
+    const list = new List(['jaguar', 'cat']);
     assert.deepEqual(list.headers, ['3', '4', '5', '6']);
   });
 
   it('has columns with gaps filled in', () => {
-    const list = new List(['cat', 'jaguar']);
+    const list = new List(['jaguar', 'cat']);
     assert.deepEqual(list.columns, [['cat'], [], [], ['jaguar']]);
   });
 });

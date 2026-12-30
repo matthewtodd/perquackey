@@ -1,33 +1,29 @@
 export default class List {
-  #columns;
-  #min;
-  #max;
+  #columns = {};
 
   constructor(words) {
-    this.#columns = {};
-
     for (const word of words) {
       this.#columns[word.length] ||= [];
       this.#columns[word.length].push(word);
     }
 
-    this.#min = Math.min.apply(null, Object.keys(this.#columns));
-    this.#max = Math.max.apply(null, Object.keys(this.#columns));
+    const min = Math.min.apply(null, Object.keys(this.#columns));
+    const max = Math.max.apply(null, Object.keys(this.#columns));
+
+    for (var i = min; i <= max; i++) {
+      if (!Object.hasOwn(this.#columns, i)) {
+        this.#columns[i] = [];
+      }
+    }
   }
 
+  // NOTE the order here and below is well-defined to be what we expect: in
+  // ascending key order for non-negative numeric keys.
   get headers() {
-    const result = [];
-    for (var i = this.#min; i <= this.#max; i++) {
-      result.push(String(i));
-    }
-    return result;
+    return Object.keys(this.#columns);
   }
 
   get columns() {
-    const result = [];
-    for (var i = this.#min; i <= this.#max; i++) {
-      result.push(this.#columns[i] || []);
-    }
-    return result;
+    return Object.values(this.#columns);
   }
 }

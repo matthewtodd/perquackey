@@ -1,8 +1,9 @@
 import Dictionary from "./dictionary.js";
-import dictionary from "./dictionary.prebuilt.js";
+import twl06 from "./dictionary.twl06.js";
 import List from "./list.js";
 import ListView from "./list_view.js";
 
+const dictionary = new Dictionary(twl06);
 const $input = document.querySelector("input[name=q]");
 const listView = new ListView(document.querySelector("#words table"));
 
@@ -31,7 +32,7 @@ $input.addEventListener("letters", (e) => {
   const letters = e.detail.letters.toLowerCase().split('').sort().join('');
 
   console.time("lookup");
-  const words = Dictionary.lookup(dictionary, letters);
+  const words = dictionary.lookup(letters);
   console.timeEnd("lookup");
 
   console.time("render list");

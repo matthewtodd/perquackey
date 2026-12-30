@@ -1,7 +1,9 @@
 import { writeFileSync } from "node:fs";
 
 import Dictionary from "./dictionary.js";
-import words from "./words.js";
+import twl06 from "./twl06.js";
+
+const dictionary = Dictionary.build(twl06);
 
 // Run `node js/build.js` from the project root.
-writeFileSync("./js/dictionary.prebuilt.js", "export default " + JSON.stringify(Dictionary.build(words)) + ";");
+writeFileSync("./js/dictionary.twl06.js", "export default " + JSON.stringify(dictionary) + ";");

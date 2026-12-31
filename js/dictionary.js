@@ -16,9 +16,9 @@ export default class Dictionary {
   }
 }
 
-function* lookup(mask, index) {
-  for (const [word, wordMask] of Object.entries(index)) {
-    if ((mask | wordMask) === mask) {
+function* lookup(fingerprint, index) {
+  for (const [word, wordFingerprint] of Object.entries(index)) {
+    if ((fingerprint | wordFingerprint) === fingerprint) {
       yield word;
     }
   }

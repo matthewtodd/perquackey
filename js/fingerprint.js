@@ -1,28 +1,31 @@
-const base = 'a'.charCodeAt(0);
+const a = 'a'.charCodeAt(0);
+const z = 'z'.charCodeAt(0);
+
+const levelWidth = BigInt(z - a + 1);
 
 export default class Fingerprint {
   #string;
-  #masks;
+  #bitmask;
 
   constructor(string) {
     this.#string = string;
-    this.#masks = [];
+    this.#bitmask = 0n;
 
     const charMasks = Array.from(string.toLowerCase())
       .map(char => char.charCodeAt(0))
-      .map(charCode => charCode - base)
-      .map(bit => 2 ** bit);
+      .filter(charCode => (a <= charCode && charCode <= z))
+      .map(charCode => charCode - a)
+      .map(bit => 2 ** bit)
+      .map(charMask => BigInt(charMask));
 
     for (const charMask of charMasks) {
-      var level = 0;
+      let level = 0n;
 
       while (true) {
-        if (this.#masks.length == level) {
-          this.#masks[level] = 0;
-        }
+        const leveledCharMask = charMask << level * levelWidth;
 
-        if ((this.#masks[level] & charMask) == 0) {
-          this.#masks[level] |= charMask;
+        if ((this.#bitmask & leveledCharMask) == 0) {
+          this.#bitmask |= leveledCharMask;
           break;
         }
 
@@ -36,22 +39,10 @@ export default class Fingerprint {
   }
 
   includes(other) {
-    return other.includedIn(this.#masks);
+    return other.includedBy(this.#bitmask);
   }
 
-  includedIn(masks) {
-    // TODO switch to Iterator.zip once Node 27 is released.
-    for (var i = 0; i < this.#masks.length; i++) {
-      if (masks.length == i) {
-        return false;
-      }
-
-      if ((masks[i] | this.#masks[i]) != masks[i]) {
-        return false
-      }
-    }
-
-    return true;
+  includedBy(bitmask) {
+    return (bitmask | this.#bitmask) == bitmask;
   }
 }
-
